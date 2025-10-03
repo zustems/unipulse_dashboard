@@ -1,0 +1,42 @@
+{% extends 'unipulse_app/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Trending Topics</h2>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">Most Discussed Topics</h5>
+                <div class="d-flex flex-wrap">
+                    {% for topic, frequency in trending_topics %}
+                    <span class="badge bg-primary topic-badge">
+                        {{ topic }} ({{ frequency }})
+                    </span>
+                    {% empty %}
+                    <p>No trending topics yet. Be the first to post!</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <h2>Recent Posts</h2>
+        
+        <div class="mt-4">
+            {% for post in recent_posts %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">{{ post.student_name }}</h6>
+                    <p class="card-text">{{ post.post_content|truncatewords:20 }}</p>
+                    <small class="text-muted">{{ post.created_at|date:"M d, Y" }} • {{ post.post_type }}</small>
+                </div>
+            </div>
+            {% empty %}
+            <p>No recent posts.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

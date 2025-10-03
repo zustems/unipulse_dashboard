@@ -1,0 +1,46 @@
+{% extends 'unipulse_app/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Course Feedback</h2>
+    <a href="{% url 'course_feedback_create' %}" class="btn btn-primary">Add Feedback</a>
+</div>
+
+{% for feedback in feedback_list %}
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h5 class="card-title">{{ feedback.course_name }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">by {{ feedback.student_name }}</h6>
+                <p class="card-text">{{ feedback.summary|default:feedback.feedback_content|truncatewords:30 }}</p>
+            </div>
+            <div class="text-end">
+                {% if feedback.relevance_score %}
+                {% if feedback.relevance_score > 0.7 %}
+                <span class="badge bg-success relevance-score high-relevance">
+                    Relevance: {{ feedback.relevance_score|floatformat:2 }}
+                </span>
+                {% elif feedback.relevance_score > 0.4 %}
+                <span class="badge bg-warning relevance-score medium-relevance">
+                    Relevance: {{ feedback.relevance_score|floatformat:2 }}
+                </span>
+                {% else %}
+                <span class="badge bg-danger relevance-score low-relevance">
+                    Relevance: {{ feedback.relevance_score|floatformat:2 }}
+                </span>
+                {% endif %}
+                {% endif %}
+                <br>
+                <small class="text-muted">{{ feedback.created_at|date:"M d, Y" }}</small>
+            </div>
+        </div>
+        <a href="{% url 'course_feedback_detail' feedback.pk %}" class="btn btn-sm btn-outline-primary mt-2">View Details</a>
+    </div>
+</div>
+{% empty %}
+<div class="alert alert-info">
+    No course feedback yet. <a href="{% url 'course_feedback_create' %}">Add the first feedback</a>!
+</div>
+{% endfor %}
+{% endblock %}

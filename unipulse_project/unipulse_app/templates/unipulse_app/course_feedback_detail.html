@@ -1,0 +1,56 @@
+{% extends 'unipulse_app/base.html' %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>Course Feedback Analysis</h2>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Course: {{ feedback.course_name }}</h5>
+                <p><strong>Student:</strong> {{ feedback.student_name }}</p>
+                <p><strong>Submitted:</strong> {{ feedback.created_at|date:"M d, Y H:i" }}</p>
+            </div>
+            <div class="col-md-6 text-end">
+                {% if feedback.relevance_score %}
+                <h5>Relevance Score</h5>
+                <div class="display-4 
+                    {% if feedback.relevance_score > 0.7 %}text-success
+                    {% elif feedback.relevance_score > 0.4 %}text-warning
+                    {% else %}text-danger{% endif %}">
+                    {{ feedback.relevance_score|floatformat:2 }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Original Feedback</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ feedback.feedback_content }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>AI Summary</h6>
+                    </div>
+                    <div class="card-body">
+                        <p>{{ feedback.summary|default:"No summary available" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'course_feedback_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

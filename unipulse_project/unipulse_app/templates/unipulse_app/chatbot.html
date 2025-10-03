@@ -1,0 +1,57 @@
+{% extends 'unipulse_app/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">UniPulse Assistant</h4>
+            </div>
+            <div class="card-body">
+                <div class="chat-container mb-3 p-3 border rounded bg-light">
+                    {% if response %}
+                    <div class="mb-2">
+                        <strong>You:</strong> {{ request.POST.query }}
+                    </div>
+                    <div class="mb-2">
+                        <strong>Assistant:</strong> {{ response }}
+                    </div>
+                    {% else %}
+                    <p class="text-muted">Ask me about library hours, WiFi, registration, tuition, grades, parking, cafeteria, or academic advisors.</p>
+                    {% endif %}
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" name="query" class="form-control" placeholder="Ask a question about campus services..." required>
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <h5>Common Questions:</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group">
+                        <li class="list-group-item">What are the library hours?</li>
+                        <li class="list-group-item">How do I connect to WiFi?</li>
+                        <li class="list-group-item">When does registration open?</li>
+                        <li class="list-group-item">Where can I park on campus?</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group">
+                        <li class="list-group-item">What are the cafeteria hours?</li>
+                        <li class="list-group-item">How do I contact my advisor?</li>
+                        <li class="list-group-item">When are grades posted?</li>
+                        <li class="list-group-item">Tuition payment deadlines</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
